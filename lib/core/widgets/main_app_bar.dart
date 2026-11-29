@@ -1,13 +1,20 @@
 import 'dart:ui' show ImageFilter;
+
 import 'package:fintrack/core/constants/app_colors.dart';
 import 'package:fintrack/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-class HomeAppBar extends StatelessWidget {
-  const HomeAppBar({super.key, this.onNotificationsTap, this.onAvatarTap});
+class MainAppBar extends StatelessWidget {
+  const MainAppBar({
+    super.key,
+    required this.title,
+    this.onNotificationsTap,
+    this.onAvatarTap,
+  });
 
   static const double height = 64;
 
+  final String title;
   final VoidCallback? onNotificationsTap;
   final VoidCallback? onAvatarTap;
 
@@ -32,7 +39,7 @@ class HomeAppBar extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Home',
+                    title,
                     style: AppTextStyles.heading.copyWith(letterSpacing: -0.45),
                   ),
                   const Spacer(),

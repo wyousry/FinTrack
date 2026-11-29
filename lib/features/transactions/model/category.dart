@@ -127,6 +127,8 @@ abstract final class DefaultCategories {
     type: TransactionType.income,
     description: 'Miscellaneous',
   );
+  static List<Category> forFilter(TransactionType? type) =>
+      type == null ? [...expense, ...income] : forType(type);
 
   static const List<Category> expense = [
     food,

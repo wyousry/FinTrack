@@ -44,6 +44,16 @@ static String fullDate(DateTime date, {DateTime? now}) {
       date.day == current.day;
   return isToday ? 'Today, $formatted' : formatted;
 }
+static String dayLabel(DateTime day, {DateTime? now}) {
+  final current = now ?? DateTime.now();
+  final today = DateTime(current.year, current.month, current.day);
+  final diff = today.difference(DateTime(day.year, day.month, day.day)).inDays;
+  if (diff == 0) return 'TODAY';
+  if (diff == 1) return 'YESTERDAY';
+  return DateFormat.yMMMd().format(day).toUpperCase();
+}
+static String listTime(DateTime date) => DateFormat('hh:mm a').format(date);
+static String filterDate(DateTime date) => DateFormat('MMM dd, yyyy').format(date);
 
 static String time(DateTime date) => DateFormat.jm().format(date);
 static String detailsDateTime(DateTime date) =>

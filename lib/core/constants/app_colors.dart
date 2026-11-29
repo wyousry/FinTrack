@@ -6,6 +6,7 @@ class AppColors {
   static const Color primary = Color(0xFF10B981);
   static const Color primaryDark = Color(0xFF059669);
   static const Color primaryLight = Color(0xFF6EE7B7);
+  static const Color onPrimary = Color(0xFF00422B);
 
   // Light
   static const Color surface = Color(0xFFFFFFFF);

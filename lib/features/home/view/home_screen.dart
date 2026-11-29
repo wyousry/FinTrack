@@ -4,10 +4,10 @@ import 'package:fintrack/core/utils/formatters.dart';
 import 'package:fintrack/core/widgets/app_card.dart';
 import 'package:fintrack/core/widgets/empty_state.dart';
 import 'package:fintrack/core/widgets/error_state.dart';
+import 'package:fintrack/core/widgets/main_app_bar.dart';
 import 'package:fintrack/features/auth/repository/auth_repository.dart';
 import 'package:fintrack/features/home/view/widgets/balance_card.dart';
 import 'package:fintrack/features/home/view/widgets/greeting_bar.dart';
-import 'package:fintrack/features/home/view/widgets/home_app_bar.dart';
 import 'package:fintrack/features/home/view/widgets/home_skeleton.dart';
 import 'package:fintrack/features/home/view/widgets/quick_actions.dart';
 import 'package:fintrack/features/home/view/widgets/recent_transactions_section.dart';
@@ -50,7 +50,7 @@ void _addTransaction(BuildContext context, TransactionType type) {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<HomeCubit>();
-    final topPadding = MediaQuery.paddingOf(context).top + HomeAppBar.height;
+    final topPadding = MediaQuery.paddingOf(context).top + MainAppBar.height;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -94,7 +94,8 @@ void _addTransaction(BuildContext context, TransactionType type) {
                 top: 0,
                 left: 0,
                 right: 0,
-                child: HomeAppBar(
+                child: MainAppBar(
+                  title: 'Home',
                   onAvatarTap: () => context.go(AppRoutes.profile),
                 ),
               ),

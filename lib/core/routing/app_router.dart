@@ -1,4 +1,3 @@
-
 import 'package:fintrack/core/routing/app_shell.dart';
 import 'package:fintrack/core/widgets/coming_soon_screen.dart';
 import 'package:fintrack/features/auth/view/login_screen.dart';
@@ -13,6 +12,10 @@ import 'package:fintrack/features/transactions/view/add_transaction_screen.dart'
 import 'package:fintrack/features/transactions/view/category_picker_screen.dart';
 import 'package:fintrack/features/transactions/view/edit_transaction_screen.dart';
 import 'package:fintrack/features/transactions/view/transaction_details_screen.dart';
+import 'package:fintrack/features/transactions/model/transaction_filter.dart';
+import 'package:fintrack/features/transactions/view/transaction_filter_screen.dart';
+import 'package:fintrack/features/transactions/view/transactions_screen.dart';
+
 import 'package:go_router/go_router.dart';
 
 class AppRoutes {
@@ -25,6 +28,7 @@ class AppRoutes {
   static const selectCategory = '/select-category';
   static const transactionDetails = '/transaction/:id';
   static const editTransaction = '/edit-transaction/:id';
+  static const filterTransactions = '/filter-transactions';
   static String transactionDetailsPath(String id) => '/transaction/$id';
   static String editTransactionPath(String id) => '/edit-transaction/$id';
   static const home = '/home';
@@ -58,7 +62,9 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final extra = state.extra;
         return AddTransactionScreen(
-          initialType: extra is TransactionType ? extra : TransactionType.expense,
+          initialType: extra is TransactionType
+              ? extra
+              : TransactionType.expense,
           template: extra is TransactionModel ? extra : null,
         );
       },
@@ -84,40 +90,67 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) =>
           EditTransactionScreen(transactionId: state.pathParameters['id']!),
     ),
+
+    GoRoute(
+      path: AppRoutes.filterTransactions,
+      builder: (context, state) {
+        final extra = state.extra;
+        return TransactionFilterScreen(
+          args: extra is TransactionFilterArgs
+              ? extra
+              : const TransactionFilterArgs(
+                  all: [],
+                  current: TransactionFilter.empty,
+                ),
+        );
+      },
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
           AppShell(navigationShell: navigationShell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: AppRoutes.home,
-            builder: (context, state) => const HomeScreen(),
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: AppRoutes.transactions,
-            builder: (context, state) => const ComingSoonScreen(title: 'Transactions'),
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: AppRoutes.budgets,
-            builder: (context, state) => const ComingSoonScreen(title: 'Budgets'),
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: AppRoutes.insights,
-            builder: (context, state) => const ComingSoonScreen(title: 'Insights'),
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: AppRoutes.profile,
-            builder: (context, state) => const ProfilePlaceholderScreen(),
-          ),
-        ]),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.home,
+              builder: (context, state) => const HomeScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.transactions,
+              builder: (context, state) => const TransactionsScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.budgets,
+              builder: (context, state) =>
+                  const ComingSoonScreen(title: 'Budgets'),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.insights,
+              builder: (context, state) =>
+                  const ComingSoonScreen(title: 'Insights'),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.profile,
+              builder: (context, state) => const ProfilePlaceholderScreen(),
+            ),
+          ],
+        ),
       ],
     ),
   ],
