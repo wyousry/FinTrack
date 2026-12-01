@@ -62,16 +62,7 @@ class TransactionRepository {
     return _guard(() => _firestoreService.deleteTransaction(userId, id));
   }
 
-  Future<void> saveTransactions(
-    String userId,
-    List<TransactionModel> transactions,
-  ) {
-    return _guard(
-      () => _firestoreService.setTransactions(userId, {
-        for (final t in transactions) t.id: t.toMap(),
-      }),
-    );
-  }
+  
 
   Future<void> _guard(Future<void> Function() action) async {
     try {

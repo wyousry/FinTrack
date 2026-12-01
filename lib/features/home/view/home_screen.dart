@@ -16,7 +16,6 @@ import 'package:fintrack/features/home/viewmodel/home_cubit.dart';
 import 'package:fintrack/features/home/viewmodel/home_state.dart';
 import 'package:fintrack/features/transactions/model/transaction_type.dart';
 import 'package:fintrack/features/transactions/repository/transaction_repository.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -125,26 +124,17 @@ void _addTransaction(BuildContext context, TransactionType type) {
   onExpense: () => _addTransaction(context, TransactionType.expense),
 ),
     const SizedBox(height: 24),
-    if (state.isEmpty)
-      AppCard(
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        child: Column(
-          children: [
-            EmptyState(
-              icon: Icons.receipt_long_rounded,
-              title: 'No transactions yet',
-              message: 'Add your first transaction to start tracking your spending.',
-              actionLabel: 'Add Transaction',
-             onAction: () => _addTransaction(context, TransactionType.expense),
-            ),
-            if (kDebugMode)
-              TextButton(
-                onPressed: cubit.addSampleData,
-                child: const Text('Load sample data (debug)'),
-              ),
-          ],
-        ),
-      )
+ if (state.isEmpty)
+  AppCard(
+    padding: const EdgeInsets.symmetric(vertical: 20),
+    child: EmptyState(
+      icon: Icons.receipt_long_rounded,
+      title: 'No transactions yet',
+      message: 'Add your first transaction to start tracking your spending.',
+      actionLabel: 'Add Transaction',
+      onAction: () => _addTransaction(context, TransactionType.expense),
+    ),
+  )
     else ...[
       SpendingOverviewCard(
         month: state.selectedMonth,

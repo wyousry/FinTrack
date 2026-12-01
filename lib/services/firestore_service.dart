@@ -53,20 +53,7 @@ Future<void> addTransaction(String userId, Map<String, dynamic> data) async {
     'updatedAt': FieldValue.serverTimestamp(),
   });
 }
-Future<void> setTransactions(
-  String userId,
-  Map<String, Map<String, dynamic>> transactionsById,
-) {
-  final batch = _db.batch();
-  transactionsById.forEach((id, data) {
-    batch.set(_transactions(userId).doc(id), {
-      ...data,
-      'createdAt': FieldValue.serverTimestamp(),
-      'updatedAt': FieldValue.serverTimestamp(),
-    });
-  });
-  return batch.commit();
-}
+
 Map<String, dynamic> _toPlainMap(DocumentSnapshot<Map<String, dynamic>> doc) {
   final data = doc.data() ?? const <String, dynamic>{};
   return {

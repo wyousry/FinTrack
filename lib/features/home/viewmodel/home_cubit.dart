@@ -1,6 +1,4 @@
 import 'dart:async';
-
-import 'package:fintrack/core/dev/sample_data.dart';
 import 'package:fintrack/core/errors/failures.dart';
 import 'package:fintrack/features/auth/repository/auth_repository.dart';
 import 'package:fintrack/features/goals/model/savings_goal.dart';
@@ -101,25 +99,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(state.copyWith(balanceHidden: !state.balanceHidden));
   }
 
-  Future<void> addSampleData() async {
-    if (!kDebugMode) return;
-    final user = _authRepository.currentUser;
-    if (user == null) return;
-
-    try {
-      await _transactionRepository.saveTransactions(
-        user.uid,
-        SampleData.transactions(user.uid),
-      );
-      debugPrint('Sample data saved');
-    } on Failure catch (e) {
-      debugPrint('Sample data failed: ${e.message}');
-      if (isClosed) return;
-      emit(state.copyWith(status: HomeStatus.failure, errorMessage: e.message));
-    } catch (e) {
-      debugPrint('Sample data failed: $e');
-    }
-  }
+  
 
   @override
   Future<void> close() {
