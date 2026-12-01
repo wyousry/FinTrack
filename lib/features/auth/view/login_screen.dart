@@ -102,8 +102,6 @@ class _LoginViewState extends State<_LoginView> {
                     const _Header(),
                     const SizedBox(height: 18),
                     _buildFormCard(),
-                    const SizedBox(height: 12),
-                    const _YieldIndexBar(),
                     const SizedBox(height: 16),
                     const _SignUpRow(),
                   ],
@@ -327,54 +325,39 @@ class _RememberRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        InkWell(
-          onTap: () => onChanged(!value),
-          borderRadius: BorderRadius.circular(6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                width: 16,
-                height: 16,
-                decoration: BoxDecoration(
-                  color: value ? AppColors.primary : AppColors.surface,
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(
-                    color: value ? AppColors.primary : AppColors.border,
-                    width: 1.5,
-                  ),
-                ),
-                child: value
-                    ? const Icon(Icons.check, size: 12, color: Colors.white)
-                    : null,
+    return InkWell(
+      onTap: () => onChanged(!value),
+      borderRadius: BorderRadius.circular(6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            width: 16,
+            height: 16,
+            decoration: BoxDecoration(
+              color: value ? AppColors.primary : AppColors.surface,
+              borderRadius: BorderRadius.circular(4),
+              border: Border.all(
+                color: value ? AppColors.primary : AppColors.border,
+                width: 1.5,
               ),
-              const SizedBox(width: 8),
-              const Text(
-                'Remember this device',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
+            ),
+            child: value
+                ? const Icon(Icons.check, size: 12, color: Colors.white)
+                : null,
           ),
-        ),
-        const Spacer(),
-        const Icon(Icons.verified_user_outlined, size: 13, color: AppColors.primaryDark),
-        const SizedBox(width: 4),
-        const Text(
-          'Biometrics active',
-          style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w600,
-            color: AppColors.primaryDark,
+          const SizedBox(width: 8),
+          const Text(
+            'Remember this device',
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textSecondary,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -407,46 +390,7 @@ class _OrDivider extends StatelessWidget {
 
 
 
-class _YieldIndexBar extends StatelessWidget {
-  const _YieldIndexBar();
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-      decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: const Row(
-        children: [
-          Icon(Icons.show_chart_rounded, size: 14, color: AppColors.primary),
-          SizedBox(width: 8),
-          Text(
-            'FinTrack Portfolio Yield Index',
-            style: TextStyle(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textSecondary,
-            ),
-          ),
-          Spacer(),
-          Text(
-            '+4.28%',
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primaryDark,
-            ),
-          ),
-          SizedBox(width: 4),
-          Icon(Icons.trending_up_rounded, size: 13, color: AppColors.primaryDark),
-        ],
-      ),
-    );
-  }
-}
 
 class _SignUpRow extends StatelessWidget {
   const _SignUpRow();

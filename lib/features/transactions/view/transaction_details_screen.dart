@@ -259,18 +259,6 @@ class _HeroCard extends StatelessWidget {
                         color: amountColor,
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    _SoftPill(
-                      icon: Icons.check_circle_rounded,
-                      label: 'Completed',
-                      iconColor: AppColors.positive,
-                      textStyle: AppTextStyles.label.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.positive,
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                      iconSize: 14,
-                    ),
                   ],
                 ),
               ),

@@ -7,15 +7,10 @@ class GreetingBar extends StatelessWidget {
     super.key,
     required this.greeting,
     required this.initial,
-    this.hasUnread = false,
-    this.onNotificationsTap,
     this.onAvatarTap,
   });
-
   final String greeting;
   final String initial;
-  final bool hasUnread;
-  final VoidCallback? onNotificationsTap;
   final VoidCallback? onAvatarTap;
 
   @override
@@ -50,48 +45,6 @@ class GreetingBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: Stack(
-              children: [
-                Material(
-                  color: AppColors.lavender,
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: onNotificationsTap,
-                    child: const SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: Icon(
-                        Icons.notifications_none_rounded,
-                        size: 18,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                ),
-                if (hasUnread)
-                  Positioned(
-                    right: 8,
-                    top: 8,
-                    child: IgnorePointer(
-                      child: Container(
-                        width: 12,
-                        height: 12,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.background, width: 2),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
           Material(
             color: AppColors.avatarBg,
             shape: const CircleBorder(),

@@ -69,13 +69,11 @@ void _addTransaction(BuildContext context, TransactionType type) {
               padding: EdgeInsets.fromLTRB(16, topPadding, 16, 24),
               child: Column(
                 children: [
-                  GreetingBar(
-                    greeting:
-                        '${Formatters.greeting(DateTime.now())}, ${state.user?.firstName ?? ''}',
-                    initial: state.user?.initial ?? '',
-                    hasUnread: true,
-                    onAvatarTap: () => context.go(AppRoutes.profile),
-                  ),
+                 GreetingBar(
+  greeting: '${Formatters.greeting(DateTime.now())}, ${state.user?.firstName ?? ''}',
+  initial: state.user?.initial ?? '',
+  onAvatarTap: () => context.go(AppRoutes.profile),
+),
                   const SizedBox(height: 26),
                   if (state.status == HomeStatus.loading)
                     const HomeSkeleton()
