@@ -11,10 +11,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class CategoryPickerArgs {
-  const CategoryPickerArgs({required this.type, this.selectedId});
+const CategoryPickerArgs({required this.type, this.selectedId, this.expenseOnly = false});
 
-  final TransactionType type;
-  final String? selectedId;
+final TransactionType type;
+final String? selectedId;
+final bool expenseOnly;
 }
 
 class CategoryPickerScreen extends StatefulWidget {
@@ -27,7 +28,8 @@ class CategoryPickerScreen extends StatefulWidget {
 }
 
 class _CategoryPickerScreenState extends State<CategoryPickerScreen> {
-  late TransactionType _type = widget.args.type;
+ late TransactionType _type =
+    widget.args.expenseOnly ? TransactionType.expense : widget.args.type;
   late String? _selectedId = widget.args.selectedId;
   final _searchController = TextEditingController();
   String _query = '';
@@ -83,14 +85,17 @@ class _CategoryPickerScreenState extends State<CategoryPickerScreen> {
             child: Column(
               children: [
                 SizedBox(height: topPadding),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                  child: TypeSegmentedControl(
-                    variant: SegmentedVariant.soft,
-                    type: _type,
-                    onChanged: _onTypeChanged,
-                  ),
-                ),
+                if (widget.args.expenseOnly)
+  const SizedBox(height: 8)
+else
+  Padding(
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+    child: TypeSegmentedControl(
+      variant: SegmentedVariant.soft,
+      type: _type,
+      onChanged: _onTypeChanged,
+    ),
+  ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Row(

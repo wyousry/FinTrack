@@ -2,6 +2,8 @@ import 'package:fintrack/core/routing/app_shell.dart';
 import 'package:fintrack/core/widgets/coming_soon_screen.dart';
 import 'package:fintrack/features/auth/view/login_screen.dart';
 import 'package:fintrack/features/auth/view/register_screen.dart';
+import 'package:fintrack/features/budgets/view/add_budget_screen.dart';
+import 'package:fintrack/features/budgets/view/budgets_screen.dart';
 import 'package:fintrack/features/home/view/home_screen.dart';
 import 'package:fintrack/features/onboarding/view/onboarding_screen.dart';
 import 'package:fintrack/features/profile/view/profile_placeholder_screen.dart';
@@ -34,8 +36,10 @@ class AppRoutes {
   static const home = '/home';
   static const transactions = '/transactions';
   static const budgets = '/budgets';
+  static const addBudget = '/add-budget';
   static const insights = '/insights';
   static const profile = '/profile';
+
 }
 
 final GoRouter appRouter = GoRouter(
@@ -105,6 +109,15 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
+    GoRoute(
+  path: AppRoutes.addBudget,
+  builder: (context, state) {
+    final extra = state.extra;
+    return AddBudgetScreen(
+      args: extra is AddBudgetArgs ? extra : const AddBudgetArgs(),
+    );
+  },
+),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
           AppShell(navigationShell: navigationShell),
@@ -129,8 +142,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.budgets,
-              builder: (context, state) =>
-                  const ComingSoonScreen(title: 'Budgets'),
+              builder: (context, state) => const BudgetsScreen(),
             ),
           ],
         ),

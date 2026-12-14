@@ -85,4 +85,34 @@ Future<void> updateTransaction(
 Future<void> deleteTransaction(String userId, String transactionId) {
   return _transactions(userId).doc(transactionId).delete();
 }
+
+CollectionReference<Map<String, dynamic>> _budgets(String userId) {
+  return _db.collection('users').doc(userId).collection('budgets');
+}
+
+Stream<List<Map<String, dynamic>>> watchBudgets(String userId) {
+  return _budgets(userId)
+      .snapshots()
+      .map((snapshot) => snapshot.docs.map(_toPlainMap).toList());
+}
+
+Future<void> addBudget(String userId, Map<String, dynamic> data) async {
+  await _budgets(userId).add({
+    ...data,
+    'createdAt': FieldValue.serverTimestamp(),
+    'updatedAt': FieldValue.serverTimestamp(),
+  });
+}
+
+Future<void> updateBudgetAmount(String userId, String budgetId, double amount) {
+  return _budgets(userId).doc(budgetId).update({
+    'amount': amount,
+    'updatedAt': FieldValue.serverTimestamp(),
+  });
+}
+
+Future<void> deleteBudget(String userId, String budgetId) {
+  return _budgets(userId).doc(budgetId).delete();
+}
+
 }

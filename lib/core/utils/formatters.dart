@@ -54,7 +54,8 @@ static String dayLabel(DateTime day, {DateTime? now}) {
 }
 static String listTime(DateTime date) => DateFormat('hh:mm a').format(date);
 static String filterDate(DateTime date) => DateFormat('MMM dd, yyyy').format(date);
-
+static String budgetStartLabel(DateTime date) =>
+    'First day of month (${DateFormat.yMMMMd().format(date)})';
 static String time(DateTime date) => DateFormat.jm().format(date);
 static String detailsDateTime(DateTime date) =>
     '${DateFormat.yMMMd().format(date)} · ${DateFormat.jm().format(date)}';
